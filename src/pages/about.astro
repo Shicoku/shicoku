@@ -34,17 +34,39 @@ import Nakine from "/public/img/nakine.png";
     <div class="desc">
       <h1>Introduction</h1>
       <p>
-        趣味でプログラミングをしています。主にWeb開発やDiscord
-        Botを作っています。
-        <br />他にもNPMパッケージの公開やソフトウェア開発など、色々作ります。
-        <br /><br />音楽やイラスト、アニメなども好きです。
-        <br /><br />依頼や質問などあれば、Xまたはメールにてご連絡ください。
+        Webを中心に、興味を持ったことを自由に形にしています。
+        <br /> 好きなことを好きなように、自由気ままに生きていきます。
+      </p>
+    </div>
+
+    <div class="desc activities">
+      <h1>Activities</h1>
+      <h2>Creation</h2>
+      <p>
+        広く言えば、創作が好きです。
+        <br
+        />主にプログラミングでWebツール等を作っています。たまに電子工作や音楽など、他にも色々作ります。
+      </p>
+
+      <h2>Illustration</h2>
+      <p>
+        絵を描くのが好きです。
+        <br />気が向いたときに、自由に絵を描きます。
+      </p>
+
+      <h2>Music</h2>
+      <p>
+        音楽が好きです。
+        <br /> 趣味でギターやベースをやっています。カバーを出すこともあります。
       </p>
     </div>
 
     <div class="desc">
-      <!-- <h1>History</h1> -->
-      <p></p>
+      <h1>ゆるくたのしく</h1>
+      <p>
+        何事も無理せず、楽しくやることを心がけています。
+        <br />人生は、ゆるければゆるいほど良い。
+      </p>
     </div>
   </main>
 </Layout>
@@ -128,11 +150,45 @@ import Nakine from "/public/img/nakine.png";
     font-size: 1.3rem;
   }
 
+  .activities h1 {
+    margin-bottom: 24px;
+  }
+
+  .activities h2 {
+    margin: 28px 0 8px;
+    font-size: 2rem;
+    line-height: 1.4;
+  }
+
+  .activities h1 + h2 {
+    margin-top: 0;
+  }
+
+  .activities p {
+    max-width: 680px;
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
   @media (max-width: 789px) {
     .desc {
       margin-top: 60px;
       margin-left: 10%;
       width: 350px;
+    }
+
+    .activities h1 {
+      margin-bottom: 24px;
+    }
+
+    .activities h2 {
+      margin-top: 24px;
+    }
+
+    .activities p {
+      line-height: 1.75;
     }
   }
 </style>
