@@ -27,8 +27,8 @@ import { projects } from "../../data/projects";
     justify-items: center;
     max-width: 900px;
     margin: 0 auto;
-    border: solid 5px #fff;
-    border-radius: 15px;
+    border: solid 5px var(--color-white);
+    border-radius: var(--radius-panel);
     padding: 3rem 5.5rem;
     position: relative;
     margin-top: 80px;
@@ -41,10 +41,10 @@ import { projects } from "../../data/projects";
     left: 7%;
     font-size: 3rem;
     font-weight: 700;
-    background: #7ea3cc;
+    background: var(--color-project-label);
     padding: 0 20px;
-    color: #fff;
-    font-family: boldnese;
+    color: var(--color-white);
+    font-family: var(--font-display);
   }
 
   .projects-grid div {
@@ -61,15 +61,15 @@ import { projects } from "../../data/projects";
     display: inline-block;
     text-decoration: none;
     font-size: 2rem;
-    font-family: boldnese;
-    color: #fff;
+    font-family: var(--font-display);
+    color: var(--color-white);
     cursor: pointer;
     transition: all 0.2s ease;
     position: relative;
   }
 
   .view-more-btn:hover {
-    color: #5a7d9f;
+    color: var(--color-project-link-hover);
     text-decoration: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;

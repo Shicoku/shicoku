@@ -38,7 +38,7 @@
     position: fixed;
     width: 100%;
     height: 5rem;
-    color: #fff;
+    color: var(--color-white);
     display: flex;
     z-index: 1000;
     top: 0;
@@ -77,7 +77,7 @@
     font-size: 2rem;
     margin: 0;
     font-family: kt;
-    color: #fff;
+    color: var(--color-white);
   }
 
   ul {
@@ -95,12 +95,12 @@
     margin-left: 1rem;
   }
   a {
-    color: #fff;
+    color: var(--color-white);
     text-decoration: none;
-    font-family: boldnese;
+    font-family: var(--font-display);
   }
   a:hover {
-    color: #ccc;
+    color: var(--color-gray);
     text-decoration: underline;
   }
 
@@ -120,7 +120,7 @@
     height: 5px;
     width: 35px;
     border-radius: 3px;
-    background-color: #fff;
+    background-color: var(--color-white);
     position: absolute;
     transition: all 0.3s ease;
   }
@@ -144,7 +144,7 @@
   }
 
   .active {
-    color: #497cb6;
+    color: var(--color-blue);
   }
 
   .menu-content {
@@ -160,13 +160,13 @@
 
   .content a {
     display: block;
-    color: #fff;
+    color: var(--color-white);
     text-decoration: none;
     padding: 0.5rem 0;
-    font-family: boldnese;
+    font-family: var(--font-display);
   }
   .content a:hover {
-    color: #ccc;
+    color: var(--color-gray);
     text-decoration: underline;
   }
 
@@ -180,7 +180,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #2c4a6d;
+    background-color: var(--color-nav-hover);
     z-index: 999;
     transform: translateY(-100%);
     transition: transform 0.3s ease-in-out;

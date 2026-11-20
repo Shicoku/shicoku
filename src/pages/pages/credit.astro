@@ -32,11 +32,11 @@ import Layout from "../../layouts/Layout.astro";
     flex-direction: column;
     align-items: center;
     margin-top: 100px;
-    color: #fff;
+    color: var(--color-white);
   }
   h1 {
     font-size: 2.5rem;
-    font-family: boldnese;
+    font-family: var(--font-display);
   }
   h2 {
     font-size: 3rem;
@@ -46,21 +46,21 @@ import Layout from "../../layouts/Layout.astro";
     list-style: none;
   }
   a {
-    color: #123b5e;
+    color: var(--color-link);
     font-size: 2rem;
     font-weight: 700;
     text-decoration: underline;
-    text-decoration-color: #123b5e;
+    text-decoration-color: var(--color-link);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.18em;
   }
   a:hover {
-    color: #071f34;
-    text-decoration-color: #071f34;
+    color: var(--color-link-hover);
+    text-decoration-color: var(--color-link-hover);
     text-decoration-thickness: 3px;
   }
   a:focus-visible {
-    outline: 2px solid #123b5e;
+    outline: 2px solid var(--color-link);
     outline-offset: 3px;
   }
 </style>

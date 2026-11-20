@@ -43,7 +43,7 @@ import { gallery } from "../data/gallery";
     grid-template-columns: repeat(2, 1fr);
     gap: 0;
     max-width: 900px;
-    border-radius: 15px;
+    border-radius: var(--radius-panel);
     padding: 3rem 5.5rem;
     position: relative;
     margin-top: 150px;
@@ -56,8 +56,8 @@ import { gallery } from "../data/gallery";
     left: 7%;
     font-size: 3rem;
     font-weight: 700;
-    color: #fff;
-    font-family: boldnese;
+    color: var(--color-white);
+    font-family: var(--font-display);
   }
   .projects-grid:nth-of-type(1)::before {
     content: "Works";

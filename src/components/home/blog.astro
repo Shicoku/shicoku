@@ -67,15 +67,16 @@ function formatDate(dateStr: any) {
 
   h1 {
     font-size: 3rem;
-    font-family: boldnese;
+    font-family: var(--font-display);
   }
 
   .note-card {
     display: flex;
+    align-items: center;
     gap: 1rem;
     padding: 1rem;
-    border-radius: 15px;
-    border: solid 5px #fff;
+    border-radius: var(--radius-panel);
+    border: solid 5px var(--color-white);
     margin-bottom: 1.5rem;
     text-decoration: none;
     color: inherit;
@@ -89,8 +90,16 @@ function formatDate(dateStr: any) {
   }
   .note-thumb {
     width: 30%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    flex: 0 0 30%;
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  .note-card > div {
+    min-width: 0;
+    flex: 1;
   }
   .note-title {
     font-size: 3rem;
@@ -105,12 +114,28 @@ function formatDate(dateStr: any) {
   @media screen and (max-width: 789px) {
     .note-thumb {
       width: 40%;
+      flex-basis: 40%;
     }
     .note-title {
       font-size: 1.3rem;
     }
     .note-date {
       font-size: 1.2rem;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .note-card {
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border-width: 3px;
+    }
+    .note-thumb {
+      width: 38%;
+      flex-basis: 38%;
+    }
+    .note-title {
+      overflow-wrap: anywhere;
     }
   }
 </style>

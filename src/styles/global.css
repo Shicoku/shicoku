@@ -1,4 +1,26 @@
 /* Shared styles used by pages and components across the site. */
+:root {
+  --font-base: kt;
+  --font-display: boldnese;
+  --color-white: #fff;
+  --color-footer-link: #cfcfcf;
+  --color-project-label: #7ea3cc;
+  --color-project-link-hover: #5a7d9f;
+  --color-blue: #497cb6;
+  --color-link: #123b5e;
+  --color-link-hover: #071f34;
+  --color-gray: #ccc;
+  --color-border: #dbe5f0;
+  --color-nav-hover: #2c4a6d;
+  --color-transparent: #ffffff00;
+  --color-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --color-shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.25);
+  --radius-card: 10px;
+  --radius-panel: 15px;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-bounce: transform 0.3s var(--ease-bounce);
+}
+
 @font-face {
   font-family: kt;
   src: url(/font/kt.ttf);
@@ -10,20 +32,24 @@
 }
 
 html {
-  font-family: kt;
+  font-family: var(--font-base);
+}
+
+a {
+  color: var(--color-white);
+  text-decoration: none;
 }
 
 .projects-grid a {
   display: block;
-  text-decoration: none;
   cursor: pointer;
 }
 
 .projects-grid img {
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-card);
+  box-shadow: var(--color-shadow);
   transition:
-    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.3s var(--ease-bounce),
     box-shadow 0.3s ease,
     filter 0.3s ease;
   display: block;
@@ -31,12 +57,12 @@ html {
 
 .projects-grid a:hover img {
   transform: scale(1.08);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--color-shadow-hover);
   filter: brightness(1.05);
 }
 
 .sns-icon a {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: var(--transition-bounce);
 }
 
 .sns-icon a:hover {
@@ -55,7 +81,7 @@ footer p {
 
 footer a {
   text-decoration: none;
-  color: #cfcfcf;
+  color: var(--color-footer-link);
 }
 
 footer a:hover {

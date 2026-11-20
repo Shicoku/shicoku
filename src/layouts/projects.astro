@@ -33,30 +33,30 @@ const { title, image, description, links } = Astro.props;
     flex-direction: column;
     align-items: center;
     margin-top: 80px;
-    color: #fff;
+    color: var(--color-white);
   }
   h1 {
     font-size: 3rem;
   }
   img {
-    border-radius: 15px;
+    border-radius: var(--radius-panel);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
   p {
     font-size: 1.5rem;
   }
   a {
-    color: #123b5e;
+    color: var(--color-link);
     font-weight: 700;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.18em;
   }
   a:hover {
-    color: #071f34;
+    color: var(--color-link-hover);
     text-decoration-thickness: 3px;
   }
   a:focus-visible {
-    outline: 2px solid #123b5e;
+    outline: 2px solid var(--color-link);
     outline-offset: 3px;
   }
   ul {
@@ -66,7 +66,7 @@ const { title, image, description, links } = Astro.props;
   .link {
     margin-left: 5.5rem;
     font-size: 1.2rem;
-    color: #fff;
+    color: var(--color-white);
   }
 
   @media (max-width: 789px) {
