@@ -11,7 +11,7 @@
   - Portuguese
 - University Student
 
-[🌐 Portfolio](https://shicoku.vercel.app/) · [𝕏 X](https://x.com/Sck_Day) · [✉️ Contact](mailto:shicoku07@gmail.com)
+[🌐 Portfolio](https://shicoku.com/) · [𝕏 X](https://x.com/Sck_Day) · [✉️ Contact](mailto:shicoku07@gmail.com)
 
 ## Selected projects
 
@@ -21,7 +21,7 @@
 | [StarRail Manager](https://www.npmjs.com/package/starrail-manager) | 『崩壊：スターレイル』のデータを取得する npm パッケージ。                                                           |
 | [音街ウナ総合学力試験](https://una-exam.vercel.app/)               | 響立うなうな学院の試験イベント公式サイト。                                                                          |
 
-他の制作物は [ポートフォリオ](https://shicoku.vercel.app/projects) にまとめています。
+他の制作物は [ポートフォリオ](https://shicoku.com/projects) にまとめています。
 
 ## My Tech
 
@@ -34,7 +34,7 @@
 
 ## Find me
 
-- **Portfolio:** [shicoku.vercel.app](https://shicoku.vercel.app/)
+- **Portfolio:** [shicoku.com](https://shicoku.com/)
 - **X:** [@Sck_Day](https://x.com/Sck_Day)
 - **Misskey:** [@H2DH8K](https://misskey.io/@H2DH8K)
 - **Email:** [shicoku07@gmail.com](mailto:shicoku07@gmail.com)
