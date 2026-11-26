@@ -5,6 +5,7 @@ flowchart LR
     user[閲覧者<br/>Webブラウザー]
 
     subgraph vercel[ Vercel ]
+        redirect[ドメインリダイレクト<br/>shicoku.com → shicoku.vercel.app]
         site[Astro Webサイト<br/>ページ・ルーティング]
         assets[静的アセット<br/>画像・CSS・JS]
         data[ビルド時コンテンツ<br/>projects.json ＋ 作品画像]
@@ -17,7 +18,8 @@ flowchart LR
     deploy[Vercel ビルド＆デプロイ<br/>Astro build]
     editor[ローカル管理ツール<br/>scripts/manage-projects.mjs]
 
-    user -->|HTTPS 閲覧| site
+    user -->|HTTPS 閲覧| redirect
+    redirect -->|リダイレクト| site
     site --> assets
     site --> data
     site --> functions
