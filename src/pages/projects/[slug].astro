@@ -1,6 +1,6 @@
 ---
-import ProjectPage from "../../layouts/projects.astro";
-import { projects } from "../../data/projects";
+import ProjectPage from '../../layouts/projects.astro';
+import { projects } from '../../data/projects';
 
 export async function getStaticPaths() {
   return projects.map((p) => ({

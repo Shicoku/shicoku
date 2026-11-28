@@ -8,14 +8,20 @@
   <div>
     <div class="menu-bg"></div>
     <ul>
-      <li class="pc"><a href="/about">About</a></li>
-      <li class="pc"><a href="/projects">Projects</a></li>
-      <li class="pc"><a href="/contact">Contact</a></li>
+      <li class="pc">
+        <a href="/about">About</a>
+      </li>
+      <li class="pc">
+        <a href="/projects">Projects</a>
+      </li>
+      <li class="pc">
+        <a href="/contact">Contact</a>
+      </li>
       <li>
         <input type="checkbox" id="menu-btn-check" />
-        <label for="menu-btn-check" class="menu-btn"
-          ><span class="menu"></span></label
-        >
+        <label for="menu-btn-check" class="menu-btn">
+          <span class="menu"></span>
+        </label>
       </li>
     </ul>
   </div>
@@ -52,7 +58,7 @@
     -ms-user-select: none;
   }
 
-  input[type="checkbox"] {
+  input[type='checkbox'] {
     display: none;
   }
 
@@ -115,7 +121,7 @@
   .menu,
   .menu:before,
   .menu:after {
-    content: "";
+    content: '';
     display: block;
     height: 5px;
     width: 35px;
@@ -241,44 +247,40 @@
 </style>
 
 <script>
-  import { projects as pj } from "../../data/projects";
-  const slugs = pj.map((p) => "/projects/" + p.slug);
+  import { projects as pj } from '../../data/projects';
+  const slugs = pj.map((p) => '/projects/' + p.slug);
 
   const about = document.querySelectorAll('a[href="/about"]');
   const projects = document.querySelectorAll('a[href="/projects"]');
   const contact = document.querySelectorAll('a[href="/contact"]');
-  const menuBtnCheck = document.getElementById(
-    "menu-btn-check",
-  ) as HTMLInputElement;
-  const menuOverlay = document.querySelector(".menu-overlay") as HTMLElement;
-  const header = document.querySelector("header");
+  const menuBtnCheck = document.getElementById('menu-btn-check') as HTMLInputElement;
+  const menuOverlay = document.querySelector('.menu-overlay') as HTMLElement;
+  const header = document.querySelector('header');
 
-  window.addEventListener("DOMContentLoaded", () => {
+  window.addEventListener('DOMContentLoaded', () => {
     const currentPath = window.location.pathname;
 
-    if (currentPath === "/about") {
-      about.forEach((link) => link.classList.add("active"));
-    } else if (currentPath === "/projects" || slugs.includes(currentPath)) {
-      projects.forEach((link) => link.classList.add("active"));
-    } else if (currentPath === "/contact") {
-      contact.forEach((link) => link.classList.add("active"));
+    if (currentPath === '/about') {
+      about.forEach((link) => link.classList.add('active'));
+    } else if (currentPath === '/projects' || slugs.includes(currentPath)) {
+      projects.forEach((link) => link.classList.add('active'));
+    } else if (currentPath === '/contact') {
+      contact.forEach((link) => link.classList.add('active'));
     }
 
     if (menuBtnCheck && menuOverlay) {
-      const menuContent = menuOverlay.querySelector(
-        ".menu-content",
-      ) as HTMLElement;
-      menuBtnCheck.addEventListener("change", () => {
+      const menuContent = menuOverlay.querySelector('.menu-content') as HTMLElement;
+      menuBtnCheck.addEventListener('change', () => {
         if (menuBtnCheck.checked) {
-          menuOverlay.style.transform = "translateY(0)";
-          header?.classList.add("menu-open");
+          menuOverlay.style.transform = 'translateY(0)';
+          header?.classList.add('menu-open');
           setTimeout(() => {
-            menuContent.classList.add("fade-in");
+            menuContent.classList.add('fade-in');
           }, 300);
         } else {
-          menuOverlay.style.transform = "translateY(-100%)";
-          menuContent.classList.remove("fade-in");
-          header?.classList.remove("menu-open");
+          menuOverlay.style.transform = 'translateY(-100%)';
+          menuContent.classList.remove('fade-in');
+          header?.classList.remove('menu-open');
         }
       });
     }

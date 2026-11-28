@@ -1,10 +1,10 @@
 ---
-import { Image } from "astro:assets";
+import { Image } from 'astro:assets';
 
-import Nakine from "/public/img/nakine.png";
-import Note from "../assets/links/note.svg";
-import Zenn from "../assets/links/zenn.svg";
-import "../styles/global.css";
+import Nakine from '/public/img/nakine.png';
+import Note from '../assets/links/note.svg';
+import Zenn from '../assets/links/zenn.svg';
+import '../styles/global.css';
 ---
 
 <!doctype html>
@@ -15,27 +15,15 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <meta property="og:title" content="Shicoku / 詩哭" />
-    <meta
-      property="og:description"
-      content="詩哭です。ゆるくたのしく色々作ります。"
-    />
+    <meta property="og:description" content="詩哭です。ゆるくたのしく色々作ります。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shicoku.vercel.app/" />
-    <meta
-      property="og:image"
-      content="https://shicoku.vercel.app/img/ogp.png"
-    />
+    <meta property="og:image" content="https://shicoku.vercel.app/img/ogp.png" />
     <meta property="og:site_name" content="Shicoku / 詩哭" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Shicoku / 詩哭" />
-    <meta
-      name="twitter:description"
-      content="詩哭です。ゆるくたのしく色々作ります"
-    />
-    <meta
-      name="twitter:image"
-      content="https://shicoku.vercel.app/img/ogp.png"
-    />
+    <meta name="twitter:description" content="詩哭です。ゆるくたのしく色々作ります" />
+    <meta name="twitter:image" content="https://shicoku.vercel.app/img/ogp.png" />
     <meta name="twitter:site" content="@Sck_Day" />
     <meta name="twitter:url" content="https://shicoku.vercel.app/" />
 
@@ -58,35 +46,33 @@ import "../styles/global.css";
     <div>
       <ul>
         <li>
-          <a href="/"><i class="fa-regular fa-house"></i>HomePage</a>
-        </li>
-        <li>
-          <a href="https://twitter.com/Sck_Day"
-            ><i class="fa-brands fa-x-twitter"></i> @Sck_Day</a
-          >
-        </li>
-        <li>
-          <a href="https://twitter.com/Shicoku_"
-            ><i class="fa-brands fa-x-twitter"></i> @Shicoku_</a
-          >
-        </li>
-        <li>
-          <a href="https://github.com/Shicoku"
-            ><i class="fa-brands fa-github" style="margin-right: 5px;"></i> GitHub</a
-          >
-        </li>
-        <li>
-          <a href="https://note.com/shicoku"
-            ><img src={Note.src} alt="note" style="width: 40px;" /> Shicoku / 詩哭
+          <a href="/">
+            <i class="fa-regular fa-house"></i>HomePage
           </a>
         </li>
         <li>
-          <a href="https://zenn.dev/shicoku"
-            ><img
-              src={Zenn.src}
-              alt="zenn"
-              style="width: 30px; margin-right: 10px;"
-            /> Zenn
+          <a href="https://twitter.com/Sck_Day">
+            <i class="fa-brands fa-x-twitter"></i> @Sck_Day
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com/Shicoku_">
+            <i class="fa-brands fa-x-twitter"></i> @Shicoku_
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/Shicoku">
+            <i class="fa-brands fa-github" style="margin-right: 5px;"></i> GitHub
+          </a>
+        </li>
+        <li>
+          <a href="https://note.com/shicoku">
+            <img src={Note.src} alt="note" style="width: 40px;" /> Shicoku / 詩哭
+          </a>
+        </li>
+        <li>
+          <a href="https://zenn.dev/shicoku">
+            <img src={Zenn.src} alt="zenn" style="width: 30px; margin-right: 10px;" /> Zenn
           </a>
         </li>
       </ul>
@@ -175,5 +161,4 @@ import "../styles/global.css";
   }
 </style>
 
-<script src="https://kit.fontawesome.com/5047205f69.js" crossorigin="anonymous"
-></script>
+<script src="https://kit.fontawesome.com/5047205f69.js" crossorigin="anonymous"></script>

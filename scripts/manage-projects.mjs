@@ -1,11 +1,11 @@
-import { createServer } from "node:http";
-import { access, readFile, readdir, writeFile } from "node:fs/promises";
-import { constants } from "node:fs";
-import { extname, join } from "node:path";
+import { createServer } from 'node:http';
+import { access, readFile, readdir, writeFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { extname, join } from 'node:path';
 
 const root = process.cwd();
-const dataFile = join(root, "src", "data", "projects.json");
-const imagesDir = join(root, "src", "assets", "projects");
+const dataFile = join(root, 'src', 'data', 'projects.json');
+const imagesDir = join(root, 'src', 'assets', 'projects');
 const port = Number(process.env.PROJECT_EDITOR_PORT || 4178);
 const html = String.raw`<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects 管理</title>
@@ -40,42 +40,35 @@ load().catch(e=>{$('status').textContent='読み込みエラー';say(e.message,t
 
 async function json(res, status, value) {
   res.writeHead(status, {
-    "content-type": "application/json; charset=utf-8",
-    "cache-control": "no-store",
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
   });
   res.end(JSON.stringify(value));
 }
 
 async function readProjects() {
-  return JSON.parse(await readFile(dataFile, "utf8"));
+  return JSON.parse(await readFile(dataFile, 'utf8'));
 }
 
 function validateProjects(value, imageNames) {
-  if (!Array.isArray(value))
-    throw new Error("データの形式が正しくありません。");
+  if (!Array.isArray(value)) throw new Error('データの形式が正しくありません。');
   const slugs = new Set();
   for (const [index, p] of value.entries()) {
-    if (!p || typeof p !== "object")
-      throw new Error(`${index + 1} 件目のデータが不正です。`);
-    if (
-      typeof p.slug !== "string" ||
-      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)
-    )
+    if (!p || typeof p !== 'object') throw new Error(`${index + 1} 件目のデータが不正です。`);
+    if (typeof p.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug))
       throw new Error(`${index + 1} 件目の URL の末尾が不正です。`);
-    if (slugs.has(p.slug))
-      throw new Error(`URL の末尾「${p.slug}」が重複しています。`);
+    if (slugs.has(p.slug)) throw new Error(`URL の末尾「${p.slug}」が重複しています。`);
     slugs.add(p.slug);
     if (
-      typeof p.title !== "string" ||
+      typeof p.title !== 'string' ||
       !p.title.trim() ||
-      typeof p.description !== "string" ||
+      typeof p.description !== 'string' ||
       !p.description.trim()
     )
       throw new Error(`${index + 1} 件目の作品名と説明を入力してください。`);
-    if (typeof p.image !== "string" || !imageNames.includes(p.image))
+    if (typeof p.image !== 'string' || !imageNames.includes(p.image))
       throw new Error(`${index + 1} 件目の画像を選択してください。`);
-    if (!Array.isArray(p.links))
-      throw new Error(`${index + 1} 件目のリンク形式が不正です。`);
+    if (!Array.isArray(p.links)) throw new Error(`${index + 1} 件目のリンク形式が不正です。`);
     for (const link of p.links) {
       let url;
       try {
@@ -83,10 +76,8 @@ function validateProjects(value, imageNames) {
       } catch {
         throw new Error(`${index + 1} 件目のリンク URL が不正です。`);
       }
-      if (!link.label?.trim() || !["http:", "https:"].includes(url.protocol))
-        throw new Error(
-          `${index + 1} 件目のリンクにはラベルと http(s) URL が必要です。`,
-        );
+      if (!link.label?.trim() || !['http:', 'https:'].includes(url.protocol))
+        throw new Error(`${index + 1} 件目のリンクにはラベルと http(s) URL が必要です。`);
     }
   }
   return value;
@@ -94,84 +85,72 @@ function validateProjects(value, imageNames) {
 
 const server = createServer(async (req, res) => {
   try {
-    const host = req.headers.host || "";
+    const host = req.headers.host || '';
     if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host))
-      return json(res, 403, { error: "ローカルからのみ利用できます。" });
+      return json(res, 403, { error: 'ローカルからのみ利用できます。' });
     const url = new URL(req.url, `http://${host}`);
-    if (req.method === "GET" && url.pathname === "/") {
+    if (req.method === 'GET' && url.pathname === '/') {
       res.writeHead(200, {
-        "content-type": "text/html; charset=utf-8",
-        "cache-control": "no-store",
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'no-store',
       });
       return res.end(html);
     }
-    if (req.method === "GET" && url.pathname === "/api/projects") {
-      const [projects, images] = await Promise.all([
-        readProjects(),
-        readdir(imagesDir),
-      ]);
+    if (req.method === 'GET' && url.pathname === '/api/projects') {
+      const [projects, images] = await Promise.all([readProjects(), readdir(imagesDir)]);
       return json(res, 200, {
         projects,
-        images: images
-          .filter((n) => /\.(png|jpe?g|webp|avif|gif)$/i.test(n))
-          .sort(),
+        images: images.filter((n) => /\.(png|jpe?g|webp|avif|gif)$/i.test(n)).sort(),
       });
     }
-    if (req.method === "GET" && url.pathname.startsWith("/image/")) {
+    if (req.method === 'GET' && url.pathname.startsWith('/image/')) {
       const name = decodeURIComponent(url.pathname.slice(7));
       if (name !== name.split(/[\\/]/).pop())
-        return json(res, 400, { error: "画像名が不正です。" });
+        return json(res, 400, { error: '画像名が不正です。' });
       const path = join(imagesDir, name);
       await access(path, constants.R_OK);
       const ext = extname(name).toLowerCase();
       res.writeHead(200, {
-        "content-type":
+        'content-type':
           {
-            ".png": "image/png",
-            ".jpg": "image/jpeg",
-            ".jpeg": "image/jpeg",
-            ".webp": "image/webp",
-            ".avif": "image/avif",
-            ".gif": "image/gif",
-          }[ext] || "application/octet-stream",
-        "cache-control": "no-store",
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.jpeg': 'image/jpeg',
+            '.webp': 'image/webp',
+            '.avif': 'image/avif',
+            '.gif': 'image/gif',
+          }[ext] || 'application/octet-stream',
+        'cache-control': 'no-store',
       });
       return res.end(await readFile(path));
     }
-    if (req.method === "POST" && url.pathname === "/api/images") {
-      const original = url.searchParams.get("name") || "";
+    if (req.method === 'POST' && url.pathname === '/api/images') {
+      const original = url.searchParams.get('name') || '';
       const ext = extname(original).toLowerCase();
-      const allowed = new Set([
-        ".png",
-        ".jpg",
-        ".jpeg",
-        ".webp",
-        ".avif",
-        ".gif",
-      ]);
+      const allowed = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif']);
       if (!allowed.has(ext))
         return json(res, 400, {
-          error: "対応している画像形式を選択してください。",
+          error: '対応している画像形式を選択してください。',
         });
       const chunks = [];
       let size = 0;
       for await (const chunk of req) {
         size += chunk.length;
         if (size > 10 * 1024 * 1024)
-          return json(res, 413, { error: "画像は10MB以下にしてください。" });
+          return json(res, 413, { error: '画像は10MB以下にしてください。' });
         chunks.push(chunk);
       }
       if (!size)
         return json(res, 400, {
-          error: "画像ファイルを読み込めませんでした。",
+          error: '画像ファイルを読み込めませんでした。',
         });
       const base = (
         original
           .slice(0, original.length - ext.length)
-          .normalize("NFKC")
-          .replace(/[^a-zA-Z0-9_-]+/g, "-")
-          .replace(/^-+|-+$/g, "")
-          .toLowerCase() || "project-image"
+          .normalize('NFKC')
+          .replace(/[^a-zA-Z0-9_-]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .toLowerCase() || 'project-image'
       ).slice(0, 60);
       let name = `${base}${ext}`,
         suffix = 2;
@@ -184,49 +163,43 @@ const server = createServer(async (req, res) => {
         }
       }
       await writeFile(join(imagesDir, name), Buffer.concat(chunks), {
-        flag: "wx",
+        flag: 'wx',
       });
       return json(res, 201, { image: name });
     }
-    if (req.method === "POST" && url.pathname === "/api/projects") {
+    if (req.method === 'POST' && url.pathname === '/api/projects') {
       const chunks = [];
       let size = 0;
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > 1024 * 1024)
-          return json(res, 413, { error: "データが大きすぎます。" });
+        if (size > 1024 * 1024) return json(res, 413, { error: 'データが大きすぎます。' });
         chunks.push(chunk);
       }
       const images = await readdir(imagesDir);
-      const value = validateProjects(
-        JSON.parse(Buffer.concat(chunks).toString("utf8")),
-        images,
-      );
-      await writeFile(dataFile, `${JSON.stringify(value, null, 2)}\n`, "utf8");
+      const value = validateProjects(JSON.parse(Buffer.concat(chunks).toString('utf8')), images);
+      await writeFile(dataFile, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
       return json(res, 200, {
         projects: value,
-        images: images
-          .filter((n) => /\.(png|jpe?g|webp|avif|gif)$/i.test(n))
-          .sort(),
+        images: images.filter((n) => /\.(png|jpe?g|webp|avif|gif)$/i.test(n)).sort(),
       });
     }
-    return json(res, 404, { error: "ページが見つかりません。" });
+    return json(res, 404, { error: 'ページが見つかりません。' });
   } catch (error) {
     return json(res, 400, {
-      error: error instanceof Error ? error.message : "処理に失敗しました。",
+      error: error instanceof Error ? error.message : '処理に失敗しました。',
     });
   }
 });
 
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, '127.0.0.1', () => {
   const address = `http://127.0.0.1:${port}`;
   console.log(`Projects 管理ツール: ${address}`);
-  console.log("終了するには Ctrl+C を押してください。");
-  import("node:child_process").then(({ exec }) => {
+  console.log('終了するには Ctrl+C を押してください。');
+  import('node:child_process').then(({ exec }) => {
     const command =
-      process.platform === "win32"
+      process.platform === 'win32'
         ? `start "" "${address}"`
-        : process.platform === "darwin"
+        : process.platform === 'darwin'
           ? `open "${address}"`
           : `xdg-open "${address}"`;
     exec(command);

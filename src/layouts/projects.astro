@@ -1,28 +1,26 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "./Layout.astro";
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
 
 const { title, image, description, links } = Astro.props;
 ---
 
 <Layout>
   <main>
-    <div class="link"><a href="/projects">Projects</a> / {title}</div>
+    <div class="link">
+      <a href="/projects">Projects</a> / {title}
+    </div>
     <h1>{title}</h1>
     <Image src={image} alt={title} width={700} />
 
     <p>{description}</p>
 
     <ul>
-      {
-        links.map(
-          (link: { href: string | URL | null | undefined; label: unknown }) => (
-            <li>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ),
-        )
-      }
+      {links.map((link: { href: string | URL | null | undefined; label: unknown }) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
     </ul>
   </main>
 </Layout>

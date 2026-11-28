@@ -1,9 +1,8 @@
-import projectData from "./projects.json";
+import projectData from './projects.json';
 
-const projectImages = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/projects/*",
-  { eager: true },
-);
+const projectImages = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*', {
+  eager: true,
+});
 
 export const projects = projectData.map((project) => {
   const image = projectImages[`../assets/projects/${project.image}`];

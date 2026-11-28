@@ -1,13 +1,17 @@
 {
   "name": "shicoku",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "dev-host": "astro dev --host",
     "build": "astro build",
-    "format": "npx prettier . --write",
-    "project": "node scripts/manage-projects.mjs"
+    "project": "node scripts/manage-projects.mjs",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "check": "npm run format:check && npm run lint"
   },
   "dependencies": {
     "@astrojs/vercel": "^10.0.8",
@@ -16,9 +20,10 @@
     "xml2js": "^0.6.2"
   },
   "devDependencies": {
+    "@astrojs/compiler-rs": "^0.5.3",
     "@types/xml2js": "^0.4.14",
     "inquirer": "^13.3.0",
-    "prettier": "3.8.1",
-    "prettier-plugin-astro": "0.14.1"
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0"
   }
 }

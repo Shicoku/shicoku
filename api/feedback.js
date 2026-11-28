@@ -1,12 +1,11 @@
-import nodemailer from "nodemailer";
+import nodemailer from 'nodemailer';
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") return res.status(405).end();
+  if (req.method !== 'POST') return res.status(405).end();
 
   const { name, email, message } = req.body;
 
-  if (!message)
-    return res.status(400).json({ error: "不正なリクエストです。" });
+  if (!message) return res.status(400).json({ error: '不正なリクエストです。' });
 
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
@@ -23,11 +22,11 @@ export default async function handler(req, res) {
       from: `"${name}"`,
       to: process.env.RECEIVER_EMAIL,
       subject: `お問い合わせ: Shicoku / 詩哭`,
-      text: email + "\n\n" + message,
+      text: email + '\n\n' + message,
     });
-    res.status(200).send("送信完了");
+    res.status(200).send('送信完了');
   } catch (err) {
     console.log(err);
-    res.status(500).send("送信失敗");
+    res.status(500).send('送信失敗');
   }
 }

@@ -1,5 +1,5 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
@@ -8,9 +8,7 @@ import Layout from "../layouts/Layout.astro";
       <div class="message">
         <h1>お気軽にご相談ください。</h1>
         <p>相談、意見、リクエスト等、どんな内容でも歓迎します。</p>
-        <p>
-          匿名で送信したい方は、名前とメールアドレスを入力しなくても構いません。
-        </p>
+        <p>匿名で送信したい方は、名前とメールアドレスを入力しなくても構いません。</p>
       </div>
       <div class="form">
         <div class="feedback-form">
@@ -20,9 +18,10 @@ import Layout from "../layouts/Layout.astro";
             <label for="email">メールアドレス (任意)</label>
             <input type="email" name="email" placeholder="メールアドレス" />
             <label for="message">お問い合わせ内容 (必須)</label>
-            <textarea name="message" placeholder="お問い合わせ内容" required
-            ></textarea>
-            <button type="submit" class="form-btn">送信</button>
+            <textarea name="message" placeholder="お問い合わせ内容" required></textarea>
+            <button type="submit" class="form-btn">
+              送信
+            </button>
           </form>
         </div>
       </div>
@@ -71,7 +70,7 @@ import Layout from "../layouts/Layout.astro";
     height: 70%;
   }
   .form::before {
-    content: "Contact";
+    content: 'Contact';
     font-size: 3rem;
     font-family: var(--font-display);
     margin-top: -60px;
@@ -117,7 +116,7 @@ import Layout from "../layouts/Layout.astro";
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    font-family: "kt";
+    font-family: 'kt';
     color: var(--color-white);
   }
 
@@ -145,7 +144,7 @@ import Layout from "../layouts/Layout.astro";
       margin-bottom: 200px;
     }
     .form::before {
-      content: "Contact";
+      content: 'Contact';
       margin-left: 30px;
       padding: 0 10px;
       width: 260px;
@@ -173,23 +172,23 @@ import Layout from "../layouts/Layout.astro";
 </style>
 
 <script>
-  const contactForm = document.getElementById("contactForm");
+  const contactForm = document.getElementById('contactForm');
   if (contactForm) {
-    contactForm.addEventListener("submit", async (e: Event) => {
+    contactForm.addEventListener('submit', async (e: Event) => {
       e.preventDefault();
       const formData = new FormData(e.target as HTMLFormElement);
       const data = Object.fromEntries(formData.entries());
 
-      const res = await fetch("/api/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
 
       if (res.ok) {
-        alert("送信完了しました！");
+        alert('送信完了しました！');
       } else {
-        alert("送信に失敗しました。");
+        alert('送信に失敗しました。');
       }
     });
   }

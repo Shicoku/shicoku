@@ -1,14 +1,11 @@
 ---
 export const prerender = false;
 
-import { parseStringPromise } from "xml2js";
+import { parseStringPromise } from 'xml2js';
 
-Astro.response.headers.set(
-  "Cache-Control",
-  "s-maxage=600, stale-while-revalidate=60",
-);
+Astro.response.headers.set('Cache-Control', 's-maxage=600, stale-while-revalidate=60');
 
-const RSS_URL = "https://note.com/shicoku/rss";
+const RSS_URL = 'https://note.com/shicoku/rss';
 
 const res = await fetch(RSS_URL);
 const xml = await res.text();
@@ -31,29 +28,23 @@ function formatDate(dateStr: any) {
 <div class="blog">
   <h1>Blog (note)</h1>
   <div>
-    {
-      items.map(
-        (item: {
-          [x: string]: (string | null | undefined)[];
-          link: any[];
-          title: any[];
-          pubDate: any[];
-        }) => (
-          <a href={item.link[0]} target="_blank" class="note-card">
-            <img
-              src={item["media:thumbnail"]?.[0]}
-              alt="thumbnail"
-              class="note-thumb"
-            />
+    {items.map(
+      (item: {
+        [x: string]: (string | null | undefined)[];
+        link: any[];
+        title: any[];
+        pubDate: any[];
+      }) => (
+        <a href={item.link[0]} target="_blank" class="note-card">
+          <img src={item['media:thumbnail']?.[0]} alt="thumbnail" class="note-thumb" />
 
-            <div>
-              <div class="note-title">{item.title[0]}</div>
-              <div class="note-date">{formatDate(item.pubDate[0])}</div>
-            </div>
-          </a>
-        ),
-      )
-    }
+          <div>
+            <div class="note-title">{item.title[0]}</div>
+            <div class="note-date">{formatDate(item.pubDate[0])}</div>
+          </div>
+        </a>
+      ),
+    )}
   </div>
 </div>
 
