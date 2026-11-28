@@ -14,8 +14,8 @@
     "check": "npm run format:check && npm run lint"
   },
   "dependencies": {
-    "@astrojs/vercel": "^10.0.8",
-    "astro": "^6.1.1",
+    "@astrojs/vercel": "^11.0.22",
+    "astro": "^7.4.13",
     "nodemailer": "^10.2.0",
     "xml2js": "^0.6.2"
   },
@@ -25,5 +25,10 @@
     "inquirer": "^13.3.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "^6.3.0"
+    }
   }
 }
