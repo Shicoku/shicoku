@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     });
     res.status(200).send('送信完了');
   } catch (err) {
-    console.log(err);
+    process.stderr.write(`${err}\n`);
     res.status(500).send('送信失敗');
   }
 }

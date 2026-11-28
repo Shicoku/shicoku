@@ -193,8 +193,8 @@ const server = createServer(async (req, res) => {
 
 server.listen(port, '127.0.0.1', () => {
   const address = `http://127.0.0.1:${port}`;
-  console.log(`Projects 管理ツール: ${address}`);
-  console.log('終了するには Ctrl+C を押してください。');
+  process.stdout.write(`Projects 管理ツール: ${address}`);
+  process.stdout.write('終了するには Ctrl+C を押してください。');
   import('node:child_process').then(({ exec }) => {
     const command =
       process.platform === 'win32'
