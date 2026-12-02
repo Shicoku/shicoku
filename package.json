@@ -6,12 +6,12 @@
     "dev": "astro dev",
     "dev-host": "astro dev --host",
     "build": "astro build",
-    "project": "node scripts/manage-projects.mjs",
+    "project": "bun scripts/manage-projects.mjs",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "check": "npm run format:check && npm run lint"
+    "check": "bun run format:check && bun run lint"
   },
   "dependencies": {
     "@astrojs/vercel": "^11.0.22",
