@@ -1,9 +1,18 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "shicoku",
+  "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-12-06",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "vars": {
+    "RECEIVER_EMAIL": "contact@shicoku.com",
+    "SENDER_EMAIL": "Shicoku <contact@shicoku.com>"
   }
 }

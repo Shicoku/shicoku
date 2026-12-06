@@ -5,10 +5,8 @@
     "": {
       "name": "shicoku",
       "dependencies": {
-        "@astrojs/cloudflare": "^14.0.0",
-        "@astrojs/vercel": "^11.0.22",
+        "@astrojs/cloudflare": "^14.4.10",
         "astro": "^7.4.13",
-        "nodemailer": "^10.2.0",
         "xml2js": "^0.6.2",
       },
       "devDependencies": {

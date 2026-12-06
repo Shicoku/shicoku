@@ -28,8 +28,7 @@ pageClass: privacy
 
 ## 使用している外部サービス
 
-お問い合わせフォームから送信された内容は  
-[nodemailer](https://nodemailer.com/) 及び [Gmail のメール送信システム](https://mail.google.com)を利用して送信されます。
+お問い合わせフォームから送信された内容は、メール配信サービス [Resend](https://resend.com/) を利用して送信されます。
 
 ## お問い合わせ
 
