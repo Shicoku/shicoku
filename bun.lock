@@ -19,11 +19,6 @@
       },
     },
   },
-  "overrides": {
-    "@vercel/routing-utils": {
-      "path-to-regexp": "^6.3.0",
-    },
-  },
   "packages": {
     "@astrojs/cloudflare": ["@astrojs/cloudflare@14.4.10", "", { "dependencies": { "@astrojs/internal-helpers": "^0.13.3", "@astrojs/underscore-redirects": "^1.0.5", "@cloudflare/vite-plugin": "^1.70.2", "piccolore": "^0.1.3", "prismjs": "^1.30.0", "vite": "^8.4.0" }, "peerDependencies": { "astro": "^7.4.0", "wrangler": "^4.125.0" } }, "sha512-tAXbkRDyRcQtLH/PVa/5iMLJH21wJXrlVqYUIpSifn1Dmza9Kc5YbaU3kNWBO2bZyGAPGwf9GP2yoQPiwz30Sg=="],
 

@@ -4,8 +4,8 @@
 flowchart LR
     user[閲覧者<br/>Webブラウザー]
 
-    subgraph vercel[ Vercel ]
-        redirect[ドメインリダイレクト<br/>shicoku.com → shicoku.vercel.app]
+    subgraph cloudflare[ Cloudflare ]
+        redirect[独自ドメイン<br/>shicoku.com]
         site[Astro Webサイト<br/>ページ・ルーティング]
         assets[静的アセット<br/>画像・CSS・JS]
         data[ビルド時コンテンツ<br/>projects.json ＋ 作品画像]
@@ -15,11 +15,11 @@ flowchart LR
     note[note RSS<br/>note.com/shicoku/rss]
     smtp[SMTPメールサーバー<br/>SMTP_* / RECEIVER_EMAIL]
     repo[Gitリポジトリ<br/>ソース・データ・画像]
-    deploy[Vercel ビルド＆デプロイ<br/>Astro build]
+    deploy[Cloudflare Workers ビルド＆デプロイ<br/>Astro build ＋ Wrangler]
     editor[ローカル管理ツール<br/>scripts/manage-projects.mjs]
 
     user -->|HTTPS 閲覧| redirect
-    redirect -->|リダイレクト| site
+    redirect -->|HTTPS| site
     site --> assets
     site --> data
     site --> functions
@@ -28,6 +28,6 @@ flowchart LR
     user -->|問い合わせフォーム| functions
     functions -->|SMTP over TLS| smtp
     repo --> deploy
-    deploy --> vercel
+    deploy --> cloudflare
     editor -->|ローカルで編集| data
 ```

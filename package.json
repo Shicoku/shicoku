@@ -7,7 +7,6 @@
     "dev": "astro dev",
     "dev-host": "astro dev --host",
     "build": "astro build",
-    "build:cloudflare": "astro build --config astro.cloudflare.config.mjs",
     "deploy:cloudflare": "wrangler deploy",
     "project": "bun scripts/manage-projects.mjs",
     "format": "oxfmt",
@@ -28,10 +27,5 @@
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "wrangler": "^4.125.0"
-  },
-  "overrides": {
-    "@vercel/routing-utils": {
-      "path-to-regexp": "^6.3.0"
-    }
   }
 }
