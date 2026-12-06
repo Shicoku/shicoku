@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 
 import { projects } from '../data/projects';
-import { gallery } from '../data/gallery';
 ---
 
 <Layout>
@@ -18,15 +17,6 @@ import { gallery } from '../data/gallery';
         </div>
       ))}
     </div>
-    <!-- <div class="projects-grid">
-      {
-        gallery.map((g) => (
-          <div>
-            <Image src={g.image} alt={g.title} width={500} />
-          </div>
-        ))
-      }
-    </div> -->
   </main>
 </Layout>
 
