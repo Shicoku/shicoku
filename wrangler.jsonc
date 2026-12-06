@@ -3,6 +3,10 @@
   "name": "shicoku",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist"
