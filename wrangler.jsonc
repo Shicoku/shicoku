@@ -16,11 +16,11 @@
     "SENDER_EMAIL": "Shicoku <contact@shicoku.com>",
   },
   "previews": {
-      "kv_namespaces": [
-        {
-          "binding": "SESSION",
-          "id": "345e7206d183485b87f76e1442db8326"
-        }
-      ]
-    }
+    "kv_namespaces": [
+      {
+        "binding": "SESSION",
+        "id": "345e7206d183485b87f76e1442db8326",
+      },
+    ],
+  }
 }
