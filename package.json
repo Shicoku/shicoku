@@ -15,12 +15,12 @@
     "check": "bun run format:check && bun run lint"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
-    "astro": "^7.4.13",
+    "@astrojs/cloudflare": "^14.4.11",
+    "astro": "^7.5.0",
     "xml2js": "^0.6.2"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "^0.5.3",
+    "@astrojs/compiler-rs": "^0.6.0",
     "@types/xml2js": "^0.4.14",
     "inquirer": "^13.3.0",
     "oxfmt": "^0.80.0",
