@@ -1,3 +1,7 @@
+---
+import SocialLinks from '../social-links.astro';
+---
+
 <div class="hero">
   <div>
     <p>つくって 伝える</p>
@@ -5,15 +9,7 @@
     <h1>Shicoku / 詩哭</h1>
   </div>
   <div class="sns-icon">
-    <a href="https://twitter.com/Sck_Day" target="_blank" rel="noopener noreferrer" class="button">
-      <i class="fa-brands fa-x-twitter"></i>
-    </a>
-    <a href="https://github.com/Shicoku" target="_blank" rel="noopener noreferrer" class="button">
-      <i class="fa-brands fa-github"></i>
-    </a>
-    <a href="/links" class="button">
-      <i class="fa-solid fa-ellipsis"></i>
-    </a>
+    <SocialLinks />
   </div>
 </div>
 
@@ -42,11 +38,8 @@
 
   .sns-icon {
     display: flex;
-    gap: 20px;
+    gap: 30px;
     margin-top: 100px;
     font-size: 3.5rem;
-  }
-  .sns-icon a {
-    margin-right: 10px;
   }
 </style>

@@ -61,14 +61,6 @@ a {
   filter: brightness(1.05);
 }
 
-.sns-icon a {
-  transition: var(--transition-bounce);
-}
-
-.sns-icon a:hover {
-  transform: scale(1.2) translateY(-5px);
-}
-
 footer {
   display: flex;
   align-items: center;

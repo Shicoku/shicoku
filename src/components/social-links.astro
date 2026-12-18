@@ -1,0 +1,27 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<a href="https://twitter.com/Sck_Day" target="_blank" rel="noopener noreferrer" aria-label="X">
+  <Icon name="tabler:brand-x" aria-hidden="true" />
+</a>
+<a href="https://github.com/Shicoku" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+  <Icon name="tabler:brand-github" aria-hidden="true" />
+</a>
+<a href="https://misskey.io/@H2DH8K" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+  <Icon name="misskey" aria-hidden="true" />
+</a>
+<a href="/links" aria-label="リンク一覧">
+  <Icon name="tabler:dots-filled" aria-hidden="true" />
+</a>
+
+<style>
+  a {
+    display: flex;
+    transition: var(--transition-bounce);
+  }
+
+  a:hover {
+    transform: scale(1.2) translateY(-5px);
+  }
+</style>

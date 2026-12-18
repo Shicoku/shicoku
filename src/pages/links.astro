@@ -1,9 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 
 import Nakine from '/public/img/nakine.png';
-import Note from '../assets/links/note.svg';
-import Zenn from '../assets/links/zenn.svg';
 import '../styles/global.css';
 ---
 
@@ -47,32 +46,37 @@ import '../styles/global.css';
       <ul>
         <li>
           <a href="/">
-            <i class="fa-regular fa-house"></i>HomePage
-          </a>
-        </li>
-        <li>
-          <a href="https://twitter.com/Sck_Day">
-            <i class="fa-brands fa-x-twitter"></i> @Sck_Day
-          </a>
-        </li>
-        <li>
-          <a href="https://twitter.com/Shicoku_">
-            <i class="fa-brands fa-x-twitter"></i> @Shicoku_
+            <Icon name="tabler:home" aria-hidden="true" /> HomePage
           </a>
         </li>
         <li>
           <a href="https://github.com/Shicoku">
-            <i class="fa-brands fa-github" style="margin-right: 5px;"></i> GitHub
+            <Icon name="tabler:brand-github" aria-hidden="true" /> GitHub
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com/Sck_Day">
+            <Icon name="tabler:brand-x" title="X" /> @Sck_Day
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com/Shicoku_">
+            <Icon name="tabler:brand-x" title="X" /> @Shicoku_
+          </a>
+        </li>
+        <li>
+          <a href="https://misskey.io/@H2DH8K">
+            <Icon name="misskey" title="Misskey" /> @H2DH8K
           </a>
         </li>
         <li>
           <a href="https://note.com/shicoku">
-            <img src={Note.src} alt="note" style="width: 40px;" /> Shicoku / 詩哭
+            <Icon name="note" size={40} title="note" /> Shicoku / 詩哭
           </a>
         </li>
         <li>
           <a href="https://zenn.dev/shicoku">
-            <img src={Zenn.src} alt="zenn" style="width: 30px; margin-right: 10px;" /> Zenn
+            <Icon name="zenn" size={30} aria-hidden="true" /> Zenn
           </a>
         </li>
       </ul>
@@ -136,6 +140,7 @@ import '../styles/global.css';
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     min-width: 250px;
     transition:
       transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -160,5 +165,3 @@ import '../styles/global.css';
     font-weight: normal;
   }
 </style>
-
-<script src="https://kit.fontawesome.com/5047205f69.js" crossorigin="anonymous"></script>

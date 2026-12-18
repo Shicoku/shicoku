@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
+import SocialLinks from '../components/social-links.astro';
 import Layout from '../layouts/Layout.astro';
 
 import Nakine from '/public/img/nakine.png';
@@ -16,20 +17,7 @@ import Nakine from '/public/img/nakine.png';
     </div>
 
     <div class="sns-icon">
-      <a
-        href="https://twitter.com/Sck_Day"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="button"
-      >
-        <i class="fa-brands fa-x-twitter"></i>
-      </a>
-      <a href="https://github.com/Shicoku" target="_blank" rel="noopener noreferrer" class="button">
-        <i class="fa-brands fa-github"></i>
-      </a>
-      <a href="/links" class="button">
-        <i class="fa-solid fa-ellipsis"></i>
-      </a>
+      <SocialLinks />
     </div>
 
     <div class="desc">
@@ -133,11 +121,8 @@ import Nakine from '/public/img/nakine.png';
     border-bottom: solid 2px var(--color-white);
   }
 
-  .sns-icon a {
-    color: var(--color-white);
+  .sns-icon :global(a) {
     padding: 10px;
-    align-items: center;
-    justify-content: center;
   }
 
   .desc {

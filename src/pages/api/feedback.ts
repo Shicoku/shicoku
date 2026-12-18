@@ -30,7 +30,6 @@ export const POST: APIRoute = async ({ request }) => {
     SENDER_EMAIL?: string;
   };
   if (!RESEND_API_KEY || !RECEIVER_EMAIL || !SENDER_EMAIL) {
-    console.error('問い合わせメールの環境変数が設定されていません。');
     return json({ error: '送信設定が完了していません。' }, 500);
   }
 
@@ -50,7 +49,6 @@ export const POST: APIRoute = async ({ request }) => {
   });
 
   if (!mail.ok) {
-    console.error('Resend API error:', mail.status, await mail.text());
     return json({ error: '送信に失敗しました。' }, 502);
   }
 
