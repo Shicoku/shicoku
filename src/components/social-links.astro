@@ -1,5 +1,11 @@
 ---
 import { Icon } from 'astro-icon/components';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 ---
 
 <a href="https://twitter.com/Sck_Day" target="_blank" rel="noopener noreferrer" aria-label="X">
@@ -8,12 +14,21 @@ import { Icon } from 'astro-icon/components';
 <a href="https://github.com/Shicoku" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
   <Icon name="tabler:brand-github" aria-hidden="true" />
 </a>
-<a href="https://misskey.io/@H2DH8K" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-  <Icon name="misskey" aria-hidden="true" />
-</a>
-<a href="/links" aria-label="リンク一覧">
-  <Icon name="tabler:dots-filled" aria-hidden="true" />
-</a>
+{!compact && (
+  <>
+    <a
+      href="https://misskey.io/@H2DH8K"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Misskey"
+    >
+      <Icon name="misskey" aria-hidden="true" />
+    </a>
+    <a href="/links" aria-label="リンク一覧">
+      <Icon name="tabler:dots-filled" aria-hidden="true" />
+    </a>
+  </>
+)}
 
 <style>
   a {

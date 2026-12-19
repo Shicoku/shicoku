@@ -3,7 +3,6 @@
   --font-base: kt;
   --font-display: boldnese;
   --color-white: #fff;
-  --color-footer-link: #cfcfcf;
   --color-project-label: #7ea3cc;
   --color-project-link-hover: #5a7d9f;
   --color-blue: #497cb6;
@@ -59,24 +58,4 @@ a {
   transform: scale(1.08);
   box-shadow: var(--color-shadow-hover);
   filter: brightness(1.05);
-}
-
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-footer p {
-  font-size: 1.5rem;
-}
-
-footer a {
-  text-decoration: none;
-  color: var(--color-footer-link);
-}
-
-footer a:hover {
-  text-decoration: underline;
-  opacity: 0.7;
 }
