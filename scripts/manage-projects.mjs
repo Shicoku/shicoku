@@ -18,7 +18,7 @@ const html = `<!doctype html>
 <div class="field"><label for="title">作品名</label><input id="title" required></div>
 <div class="field full"><label for="description">説明</label><textarea id="description" required></textarea></div>
 <div class="field full"><label>サムネイル画像</label><div class="image-row"><img id="preview" class="preview" alt="画像プレビュー"><div><select id="image"></select><label class="file-button">画像を追加<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif"></label><div class="help">画像は中央を 16:9 に切り抜き、1024 × 576 px の PNG にそろえます。</div></div></div></div>
-<div class="field full"><label for="links">リンク (1 行に「ラベル | URL」)</label><textarea id="links" placeholder="公式サイト | https://example.com"></textarea><span class="help">外部リンクを1行ずつ入力します。URL は https:// または http:// で始めてください。</span></div></div>
+<div class="field full"><label for="links">リンク (1 行に「ラベル | URL」)</label><textarea id="links" placeholder="公式サイト | https://example.com"></textarea><span class="help">先頭のリンクはメインボタン、2件目以降は画像下の関連リンクになります。URL は https:// または http:// で始めてください。</span></div></div>
 <div class="form-actions"><button id="save" type="submit">保存</button><button id="delete" type="button" class="danger">この作品を削除</button></div><div id="notice" class="notice" role="status"></div></form></section></main>
 <script>
 const $=id=>document.getElementById(id);let projects=[],selected=-1,images=[];

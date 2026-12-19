@@ -1,83 +1,151 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { projects } from '../data/projects';
 import Layout from './Layout.astro';
 
+type Props = (typeof projects)[number];
+
 const { title, image, description, links } = Astro.props;
+const [primary, ...related] = links;
 ---
 
 <Layout>
   <main>
-    <div class="link">
-      <a href="/projects">Projects</a> / {title}
+    <a href="/projects">
+      <Icon name="tabler:arrow-left" aria-hidden="true" /> Projects
+    </a>
+
+    <div class="overview">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      {primary && (
+        <a class="primary" href={primary.href}>
+          {primary.label}
+          <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+        </a>
+      )}
     </div>
-    <h1>{title}</h1>
-    <Image src={image} alt={title} width={700} />
 
-    <p>{description}</p>
+    <Image src={image} alt={title} loading="eager" />
 
-    <ul>
-      {links.map((link: { href: string | URL | null | undefined; label: unknown }) => (
-        <li>
-          <a href={link.href}>{link.label}</a>
-        </li>
-      ))}
-    </ul>
+    {related.length > 0 && (
+      <ul aria-label="関連リンク">
+        {related.map((link) => (
+          <li>
+            <a href={link.href}>
+              {link.label}
+              <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </main>
 </Layout>
 
 <style>
   main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 80px;
+    width: min(840px, 100% - 2.5rem);
+    margin: clamp(6rem, 10vw, 7rem) auto 3rem;
     color: var(--color-white);
+    overflow-wrap: anywhere;
   }
+
+  .overview {
+    display: grid;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin: 1rem 0 2rem;
+  }
+
   h1 {
-    font-size: 3rem;
+    margin: 0;
+    font-size: clamp(1.625rem, 6vw, 3rem);
+    line-height: 1.35;
+    text-wrap: balance;
   }
-  img {
-    border-radius: var(--radius-panel);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
+
   p {
-    font-size: 1.5rem;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.8;
+    text-wrap: pretty;
   }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+
   a {
-    color: var(--color-link);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    color: inherit;
     font-weight: 700;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
+    font-size: 0.9375rem;
   }
+
+  ul a,
   a:hover {
-    color: var(--color-link-hover);
-    text-decoration-thickness: 3px;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
+
+  ul a:hover {
+    text-decoration-thickness: 2px;
+  }
+
   a:focus-visible {
-    outline: 2px solid var(--color-link);
+    outline: 2px solid var(--color-link-hover);
     outline-offset: 3px;
   }
-  ul {
-    font-size: 2rem;
+
+  a :global(svg) {
+    flex-shrink: 0;
+    font-size: 1.2em;
   }
 
-  .link {
-    margin-left: 5.5rem;
-    font-size: 1.2rem;
+  .primary {
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.8rem 1.125rem;
+    border-radius: 6px;
+    background: var(--color-link);
     color: var(--color-white);
+    font-size: 1rem;
   }
 
-  @media (max-width: 789px) {
-    h1 {
-      font-size: 2.5rem;
+  .primary:hover {
+    background: var(--color-link-hover);
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(1rem, 4vw, 1.5rem);
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+  }
+
+  @media (min-width: 700px) {
+    .overview:has(.primary) {
+      grid-template-columns: 1fr fit-content(40%);
     }
-    img {
-      width: 350px;
-      height: 100%;
+
+    .primary {
+      grid-area: 1 / 2;
     }
+
     p {
-      font-size: 1.5rem;
-      width: 350px;
+      grid-column: 1 / -1;
     }
   }
 </style>
