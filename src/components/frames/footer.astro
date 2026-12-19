@@ -1,52 +1,102 @@
+---
+import SocialLinks from '../social-links.astro';
+---
+
 <footer>
-  <div>
-    <p>
-      <a href="/">&copy; 2026 Shicoku / 詩哭</a>
-    </p>
+  <nav aria-label="フッター">
+    <a href="/about">About</a>
+    <a href="/projects">Projects</a>
+    <a href="/contact">Contact</a>
+  </nav>
+
+  <div class="socials">
+    <SocialLinks compact />
   </div>
-  <div>
-    <ul>
-      <li>
-        <a href="/about">About</a>
-      </li>
-      <li>
-        <a href="/projects">Projects</a>
-      </li>
-      <li>
-        <a href="/contact">Contact</a>
-      </li>
-      <li>
-        <a href="/privacy">Privacy Policy</a>
-      </li>
-    </ul>
-  </div>
+
+  <small>
+    <a href="/">&copy; 2026 Shicoku / 詩哭</a>
+  </small>
+  <a href="/privacy">Privacy Policy</a>
 </footer>
 
 <style>
   footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(90%, 56rem);
+    margin: 2rem auto 0;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0 2rem;
+    border-top: 1px solid rgb(255 255 255 / 35%);
+    color: rgb(255 255 255 / 82%);
+    text-align: center;
+    text-shadow: 0 1px 2px rgb(7 31 52 / 22%);
+  }
+
+  nav,
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav {
+    width: min(100%, 22rem);
+    gap: clamp(0.5rem, 2.5vw, 0.875rem);
+    font-size: clamp(1rem, 4vw, 1.125rem);
+  }
+
+  .socials {
+    gap: 0.75rem;
+    margin: 0.75rem 0 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  small {
+    font-size: 1rem;
+  }
+
+  footer :global(a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2rem;
+    border-radius: 4px;
+    color: inherit;
+  }
+
+  nav a,
+  .socials :global(a) {
+    min-height: 2.75rem;
+  }
+
+  nav a {
+    flex: 1 0 5rem;
+    transition: color 150ms ease;
+  }
+
+  nav a:hover:not(:focus-visible) {
+    color: rgb(255 255 255 / 72%);
+  }
+
+  footer > a:hover,
+  small a:hover,
+  .socials :global(a:hover),
+  footer :global(a:focus-visible) {
     color: var(--color-white);
   }
 
-  ul {
-    display: flex;
-    list-style: none;
-  }
-  li {
-    padding: 10px;
-    font-size: 1.2rem;
+  nav a,
+  footer > a:hover,
+  small a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
-  @media (max-width: 789px) {
-    footer {
-      flex-direction: column;
-    }
-    ul {
-      padding: 0px;
-      margin-top: -10px;
-      flex-direction: column;
-    }
-    li {
-      margin-top: -15px;
-    }
+  footer :global(a:focus-visible) {
+    outline: 2px solid var(--color-link-hover);
+    outline-offset: 3px;
   }
 </style>
