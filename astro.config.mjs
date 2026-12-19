@@ -11,7 +11,15 @@ export default defineConfig({
     icon({
       iconDir: 'src/assets/links',
       include: {
-        tabler: ['brand-discord', 'brand-github', 'brand-x', 'dots-filled', 'home'],
+        tabler: [
+          'arrow-left',
+          'arrow-up-right',
+          'brand-discord',
+          'brand-github',
+          'brand-x',
+          'dots-filled',
+          'home',
+        ],
       },
     }),
   ],

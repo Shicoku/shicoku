@@ -3,19 +3,19 @@
     "slug": "buildcard",
     "title": "ビルドカード生成機",
     "image": "buildcard.png",
-    "description": "崩壊: スターレイルのビルドカードを生成できるツールです。",
+    "description": "『崩壊：スターレイル』のキャラクターの装備やステータスを、1枚の画像にまとめられます。",
     "links": [
       {
-        "label": "崩壊スターレイル",
-        "href": "https://hsr.hoyoverse.com/ja-jp/home"
-      },
-      {
-        "label": "ビルドカード生成器",
+        "label": "ツールを開く",
         "href": "https://hsr-builder.shicoku.workers.dev/"
       },
       {
-        "label": "制作記事",
+        "label": "制作記事を読む",
         "href": "https://zenn.dev/shicoku/articles/26805d5a1ef715"
+      },
+      {
+        "label": "ゲーム公式サイト",
+        "href": "https://hsr.hoyoverse.com/ja-jp/home"
       }
     ]
   },
@@ -26,12 +26,12 @@
     "description": "響立うなうな学院 で主催している試験イベントの公式サイトです。",
     "links": [
       {
-        "href": "https://discord.gg/Xh3mJ4AFgc",
-        "label": "響立うなうな学院"
+        "href": "https://una-exam.vercel.app/",
+        "label": "試験サイトを見る"
       },
       {
-        "href": "https://una-exam.vercel.app/",
-        "label": "音街ウナ総合学力試験"
+        "href": "https://discord.gg/Xh3mJ4AFgc",
+        "label": "響立うなうな学院のDiscord"
       }
     ]
   },
@@ -42,12 +42,12 @@
     "description": "崩壊: スターレイル のデータを取得できる NPM パッケージです。",
     "links": [
       {
-        "href": "https://hsr.hoyoverse.com/ja-jp/home",
-        "label": "崩壊スターレイル"
+        "href": "https://www.npmjs.com/package/starrail-manager",
+        "label": "npmで見る"
       },
       {
-        "href": "https://www.npmjs.com/package/starrail-manager",
-        "label": "StarRail Manager"
+        "href": "https://hsr.hoyoverse.com/ja-jp/home",
+        "label": "ゲーム公式サイト"
       }
     ]
   },
@@ -59,7 +59,7 @@
     "links": [
       {
         "href": "https://discord.gg/Xh3mJ4AFgc",
-        "label": "響立うなうな学院"
+        "label": "学院のDiscordを開く"
       }
     ]
   },
@@ -70,7 +70,7 @@
     "description": "私が所属しているグループ MiniCraft の公式サイトです。",
     "links": [
       {
-        "label": "MiniCraft",
+        "label": "公式サイトを見る",
         "href": "https://mini-craft.vercel.app/"
       }
     ]
@@ -83,7 +83,7 @@
     "links": [
       {
         "href": "https://github.com/Shicoku/webp-to-png",
-        "label": "Webp to Png"
+        "label": "GitHubで見る"
       }
     ]
   },
@@ -95,7 +95,7 @@
     "links": [
       {
         "href": "https://github.com/Shicoku/TextLoid",
-        "label": "textloid"
+        "label": "GitHubで見る"
       }
     ]
   }

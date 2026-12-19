@@ -1,83 +1,159 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { projects } from '../data/projects';
 import Layout from './Layout.astro';
 
+type Props = (typeof projects)[number];
+
 const { title, image, description, links } = Astro.props;
+const [primary, ...related] = links;
 ---
 
 <Layout>
   <main>
-    <div class="link">
-      <a href="/projects">Projects</a> / {title}
+    <a class="back" href="/projects">
+      <Icon name="tabler:arrow-left" aria-hidden="true" /> Projects
+    </a>
+
+    <div class="overview">
+      <div>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      {primary && (
+        <a class="primary" href={primary.href}>
+          {primary.label}
+          <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+        </a>
+      )}
     </div>
-    <h1>{title}</h1>
-    <Image src={image} alt={title} width={700} />
 
-    <p>{description}</p>
+    <Image src={image} alt={title} loading="eager" />
 
-    <ul>
-      {links.map((link: { href: string | URL | null | undefined; label: unknown }) => (
-        <li>
-          <a href={link.href}>{link.label}</a>
-        </li>
-      ))}
-    </ul>
+    {related.length > 0 && (
+      <ul aria-label="関連リンク">
+        {related.map((link) => (
+          <li>
+            <a href={link.href}>
+              {link.label}
+              <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </main>
 </Layout>
 
 <style>
   main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 80px;
-    color: var(--color-white);
-  }
-  h1 {
-    font-size: 3rem;
-  }
-  img {
+    box-sizing: border-box;
+    width: min(720px, 100% - 2rem);
+    margin: 7rem auto 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--color-white);
     border-radius: var(--radius-panel);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 30px #123b5e22;
+    color: var(--color-link-hover);
+    font-family: system-ui, sans-serif;
+    overflow-wrap: anywhere;
   }
+
+  .overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin: 0.75rem 0 1.5rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.375rem, 4.5vw, 2.125rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
   p {
-    font-size: 1.5rem;
+    margin: 0.5rem 0 0;
+    color: #3c536a;
+    line-height: 1.8;
   }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+
   a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
     color: var(--color-link);
     font-weight: 700;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
+    font-size: 0.9375rem;
   }
+
   a:hover {
     color: var(--color-link-hover);
-    text-decoration-thickness: 3px;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
+
   a:focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: 3px;
   }
-  ul {
-    font-size: 2rem;
+
+  a :global(svg) {
+    flex-shrink: 0;
+    font-size: 1.2em;
   }
 
-  .link {
-    margin-left: 5.5rem;
-    font-size: 1.2rem;
+  .primary {
+    flex: none;
+    box-sizing: border-box;
+    max-width: 45%;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.8rem 1.125rem;
+    border-radius: var(--radius-card);
+    background: var(--color-link);
     color: var(--color-white);
+    font-size: 1rem;
   }
 
-  @media (max-width: 789px) {
-    h1 {
-      font-size: 2.5rem;
+  .primary:hover {
+    color: var(--color-white);
+    background: var(--color-link-hover);
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+  }
+
+  @media (max-width: 640px) {
+    main {
+      margin-top: 6rem;
     }
-    img {
-      width: 350px;
-      height: 100%;
+
+    .overview {
+      flex-direction: column;
+      align-items: stretch;
     }
-    p {
-      font-size: 1.5rem;
-      width: 350px;
+
+    .primary {
+      max-width: 100%;
     }
   }
 </style>
