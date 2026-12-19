@@ -12,15 +12,13 @@ const [primary, ...related] = links;
 
 <Layout>
   <main>
-    <a class="back" href="/projects">
+    <a href="/projects">
       <Icon name="tabler:arrow-left" aria-hidden="true" /> Projects
     </a>
 
     <div class="overview">
-      <div>
-        <h1>{title}</h1>
-        <p>{description}</p>
-      </div>
+      <h1>{title}</h1>
+      <p>{description}</p>
       {primary && (
         <a class="primary" href={primary.href}>
           {primary.label}
@@ -48,44 +46,39 @@ const [primary, ...related] = links;
 
 <style>
   main {
-    box-sizing: border-box;
-    width: min(720px, 100% - 2rem);
-    margin: 7rem auto 2rem;
-    padding: clamp(1rem, 4vw, 2rem);
-    background: var(--color-white);
-    border-radius: var(--radius-panel);
-    box-shadow: 0 10px 30px #123b5e22;
+    width: min(840px, 100% - 2.5rem);
+    margin: clamp(6rem, 10vw, 7rem) auto 3rem;
     color: var(--color-link-hover);
     font-family: system-ui, sans-serif;
     overflow-wrap: anywhere;
   }
 
   .overview {
-    display: flex;
+    display: grid;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    margin: 0.75rem 0 1.5rem;
+    gap: 1rem 2rem;
+    margin: 1rem 0 2rem;
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(1.375rem, 4.5vw, 2.125rem);
+    font-family: var(--font-base), system-ui, sans-serif;
+    font-size: clamp(1.625rem, 6vw, 3rem);
     line-height: 1.35;
     text-wrap: balance;
   }
 
   p {
-    margin: 0.5rem 0 0;
-    color: #3c536a;
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.125rem);
     line-height: 1.8;
+    text-wrap: pretty;
   }
 
   img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-card);
   }
 
   a {
@@ -93,19 +86,23 @@ const [primary, ...related] = links;
     align-items: center;
     gap: 0.35rem;
     min-height: 2.75rem;
-    color: var(--color-link);
+    color: inherit;
     font-weight: 700;
     font-size: 0.9375rem;
   }
 
+  ul a,
   a:hover {
-    color: var(--color-link-hover);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
+  ul a:hover {
+    text-decoration-thickness: 2px;
+  }
+
   a:focus-visible {
-    outline: 2px solid var(--color-link);
+    outline: 2px solid var(--color-link-hover);
     outline-offset: 3px;
   }
 
@@ -115,20 +112,17 @@ const [primary, ...related] = links;
   }
 
   .primary {
-    flex: none;
     box-sizing: border-box;
-    max-width: 45%;
     justify-content: center;
     gap: 0.625rem;
     padding: 0.8rem 1.125rem;
-    border-radius: var(--radius-card);
+    border-radius: 6px;
     background: var(--color-link);
     color: var(--color-white);
     font-size: 1rem;
   }
 
   .primary:hover {
-    color: var(--color-white);
     background: var(--color-link-hover);
     text-decoration: none;
   }
@@ -136,24 +130,23 @@ const [primary, ...related] = links;
   ul {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 1.5rem;
+    column-gap: clamp(1rem, 4vw, 1.5rem);
     list-style: none;
     padding: 0;
     margin: 0.75rem 0 0;
   }
 
-  @media (max-width: 640px) {
-    main {
-      margin-top: 6rem;
-    }
-
-    .overview {
-      flex-direction: column;
-      align-items: stretch;
+  @media (min-width: 700px) {
+    .overview:has(.primary) {
+      grid-template-columns: 1fr fit-content(40%);
     }
 
     .primary {
-      max-width: 100%;
+      grid-area: 1 / 2;
+    }
+
+    p {
+      grid-column: 1 / -1;
     }
   }
 </style>
