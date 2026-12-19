@@ -3,7 +3,7 @@
     "slug": "buildcard",
     "title": "ビルドカード生成機",
     "image": "buildcard.png",
-    "description": "『崩壊：スターレイル』のキャラクターの装備やステータスを、1枚の画像にまとめられます。",
+    "description": "崩壊: スターレイルのビルドカードを生成できるツールです。",
     "links": [
       {
         "label": "ツールを開く",
