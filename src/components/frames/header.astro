@@ -1,288 +1,208 @@
+---
+const path = Astro.url.pathname.replace(/\/+$/, '');
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function currentPage(href: string) {
+  if (path === href) return 'page';
+  if (path.startsWith(`${href}/`)) return 'location';
+}
+---
+
 <header>
-  <div class="logo">
-    <a href="/">
-      <img src="/icons/logo.svg" alt="Shicoku Logo" />
-      <h1>Shicoku</h1>
-    </a>
-  </div>
-  <div>
-    <div class="menu-bg"></div>
-    <ul>
-      <li class="pc">
-        <a href="/about">About</a>
-      </li>
-      <li class="pc">
-        <a href="/projects">Projects</a>
-      </li>
-      <li class="pc">
-        <a href="/contact">Contact</a>
-      </li>
-      <li>
-        <input type="checkbox" id="menu-btn-check" />
-        <label for="menu-btn-check" class="menu-btn">
-          <span class="menu"></span>
-        </label>
-      </li>
-    </ul>
-  </div>
+  <a class="logo" href="/">
+    <img src="/icons/logo.svg" alt="Shicoku Logo" />
+    <h1>Shicoku</h1>
+  </a>
+
+  <nav>
+    {links.map(({ href, label }) => (
+      <a href={href} aria-current={currentPage(href)}>
+        {label}
+      </a>
+    ))}
+  </nav>
+
+  <label class="menu-btn">
+    <input type="checkbox" aria-label="メニュー" aria-controls="menu-overlay" />
+    <span class="menu"></span>
+  </label>
 </header>
 
-<div class="menu-overlay">
-  <div class="menu-content">
-    <div class="content">
-      <a href="/about">About</a>
-      <a href="/projects">Projects</a>
-      <a href="/contact">Contact</a>
-      <a href="/pages/credit">Credit</a>
-      <a href="/pages/identity">Identity</a>
-    </div>
-  </div>
+<div id="menu-overlay">
+  <nav>
+    {links.map(({ href, label }) => (
+      <a href={href} aria-current={currentPage(href)}>
+        {label}
+      </a>
+    ))}
+    <a href="/pages/credit">Credit</a>
+    <a href="/pages/identity">Identity</a>
+  </nav>
 </div>
 
 <style>
   header {
     position: fixed;
-    width: 100%;
+    inset: 0 0 auto;
     height: 5rem;
-    color: var(--color-white);
     display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 2rem 0 1rem;
     z-index: 1000;
-    top: 0;
-    left: 0;
     backdrop-filter: blur(10px);
-    background: rgba(73, 124, 182, 0);
-
     user-select: none;
-    -moz-user-select: none;
-    -webkit-user-select: none;
-    -ms-user-select: none;
   }
 
-  input[type='checkbox'] {
-    display: none;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    padding: 0 1rem;
-  }
-  .logo a {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-  }
-  .logo img {
-    width: 45px;
-    height: 45px;
-    margin-right: 0.5rem;
-    object-fit: contain;
-  }
-  .logo h1 {
-    font-size: 2rem;
-    margin: 0;
-    font-family: kt;
-    color: var(--color-white);
-  }
-
-  ul {
-    position: fixed;
-    margin: 0;
-    padding: 0;
-    right: 70px;
-    top: 15px;
-    font-size: 1.7rem;
-  }
-
-  li {
-    list-style: none;
-    display: inline-block;
-    margin-left: 1rem;
-  }
   a {
     color: var(--color-white);
     text-decoration: none;
     font-family: var(--font-display);
   }
-  a:hover {
-    color: var(--color-gray);
-    text-decoration: underline;
-  }
 
-  li label {
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
-    position: absolute;
-    top: 26px;
-  }
-
-  .menu,
-  .menu:before,
-  .menu:after {
-    content: '';
-    display: block;
-    height: 5px;
-    width: 35px;
-    border-radius: 3px;
-    background-color: var(--color-white);
-    position: absolute;
-    transition: all 0.3s ease;
-  }
-  .menu:before {
-    bottom: 10px;
-  }
-  .menu:after {
-    top: 10px;
-  }
-
-  #menu-btn-check:checked + label span {
-    background-color: transparent;
-  }
-  #menu-btn-check:checked + label span:before {
-    transform: rotate(45deg);
-    bottom: 0;
-  }
-  #menu-btn-check:checked + label span:after {
-    transform: rotate(-45deg);
-    top: 0;
-  }
-
-  .active {
+  header a[aria-current] {
     color: var(--color-blue);
   }
 
-  .menu-content {
-    display: none;
-    position: absolute;
-    top: 60px;
-    right: 10px;
-    padding: 1rem;
-    border-radius: 5px;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .content a {
-    display: block;
-    color: var(--color-white);
-    text-decoration: none;
-    padding: 0.5rem 0;
-    font-family: var(--font-display);
-  }
-  .content a:hover {
+  nav a:hover {
     color: var(--color-gray);
     text-decoration: underline;
   }
 
-  #menu-btn-check:checked ~ .menu-content {
+  .logo {
     display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: auto;
   }
 
-  .menu-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--color-nav-hover);
-    z-index: 999;
-    transform: translateY(-100%);
-    transition: transform 0.3s ease-in-out;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  .logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
   }
 
-  .menu-overlay .menu-content {
-    position: static;
+  .logo h1 {
+    font-size: 2rem;
+    margin: 0;
+    font-family: var(--font-base);
+  }
+
+  header nav {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
+    gap: 1.5rem;
+    font-size: 1.7rem;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .menu-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .menu-btn input {
+    position: absolute;
+    cursor: pointer;
     opacity: 0;
-    transition: opacity 0.2s ease-in-out 0.3s;
   }
 
-  .menu-overlay .menu-content.fade-in {
-    opacity: 1;
+  .menu-btn:has(:focus-visible) {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
   }
 
-  .menu-overlay .content a {
+  .menu,
+  .menu::before,
+  .menu::after {
+    position: absolute;
+    width: 35px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--color-white);
+    transition:
+      transform 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .menu::before,
+  .menu::after {
+    content: '';
+    inset: 0;
+  }
+
+  .menu::before {
+    transform: translateY(-10px);
+  }
+
+  .menu::after {
+    transform: translateY(10px);
+  }
+
+  :checked + .menu {
+    background: transparent;
+  }
+
+  :checked + .menu::before {
+    transform: rotate(45deg);
+  }
+
+  :checked + .menu::after {
+    transform: rotate(-45deg);
+  }
+
+  #menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    background: var(--color-nav-hover);
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition:
+      transform 0.3s ease-in-out,
+      visibility 0.3s;
+  }
+
+  #menu-overlay nav {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  #menu-overlay a {
+    display: block;
     font-size: 2rem;
     padding: 1rem 0;
-    z-index: 10;
   }
 
-  .smart {
-    display: none;
-  }
-
-  .pc {
-    opacity: 1;
-    transition: opacity 0.3s ease;
-  }
-  header.menu-open .pc {
+  header:has(:checked) nav {
     opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
+  }
+
+  header:has(:checked) + #menu-overlay {
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  header:has(:checked) + #menu-overlay nav {
+    opacity: 1;
+    transition-delay: 0.3s;
   }
 
   @media (max-width: 789px) {
-    li label {
-      top: 10px;
-    }
-
-    .pc {
+    header nav {
       display: none;
-    }
-    .smart {
-      display: block;
-    }
-
-    .menu-content > div {
-      align-items: flex-start;
     }
   }
 </style>
-
-<script>
-  import { projects as pj } from '../../data/projects';
-  const slugs = pj.map((p) => '/projects/' + p.slug);
-
-  const about = document.querySelectorAll('a[href="/about"]');
-  const projects = document.querySelectorAll('a[href="/projects"]');
-  const contact = document.querySelectorAll('a[href="/contact"]');
-  const menuBtnCheck = document.getElementById('menu-btn-check') as HTMLInputElement;
-  const menuOverlay = document.querySelector('.menu-overlay') as HTMLElement;
-  const header = document.querySelector('header');
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const currentPath = window.location.pathname;
-
-    if (currentPath === '/about') {
-      about.forEach((link) => link.classList.add('active'));
-    } else if (currentPath === '/projects' || slugs.includes(currentPath)) {
-      projects.forEach((link) => link.classList.add('active'));
-    } else if (currentPath === '/contact') {
-      contact.forEach((link) => link.classList.add('active'));
-    }
-
-    if (menuBtnCheck && menuOverlay) {
-      const menuContent = menuOverlay.querySelector('.menu-content') as HTMLElement;
-      menuBtnCheck.addEventListener('change', () => {
-        if (menuBtnCheck.checked) {
-          menuOverlay.style.transform = 'translateY(0)';
-          header?.classList.add('menu-open');
-          setTimeout(() => {
-            menuContent.classList.add('fade-in');
-          }, 300);
-        } else {
-          menuOverlay.style.transform = 'translateY(-100%)';
-          menuContent.classList.remove('fade-in');
-          header?.classList.remove('menu-open');
-        }
-      });
-    }
-  });
-</script>
